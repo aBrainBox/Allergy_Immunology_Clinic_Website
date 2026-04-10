@@ -16,7 +16,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const updateThemeIcons = (isDark) => {
         const desktopIcon = document.getElementById('theme-toggle-icon');
-        const mobileIcon  = document.getElementById('theme-toggle-mobile-icon');
+        const mobileIcon  = document.getElementById('theme-toggle-icon-mobile');
         const darkClass  = 'fas fa-sun text-yellow-400 text-xl transition-transform hover:rotate-90';
         const lightClass = 'fas fa-moon text-slate-700 text-xl transition-transform hover:-rotate-12';
         if (desktopIcon) desktopIcon.className = isDark ? darkClass : lightClass;

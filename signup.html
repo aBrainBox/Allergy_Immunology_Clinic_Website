@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en" class="scroll-smooth">
 
 <head>
@@ -26,41 +26,48 @@
 </head>
 
 <body
-    class="bg-slate-50 dark:bg-darkBg text-slate-800 dark:text-slate-200 transition-colors duration-300 font-sans antialiased overflow-x-hidden min-h-screen flex flex-col">
+    class="bg-slate-50 dark:bg-darkBg text-slate-800 dark:text-slate-200 transition-colors duration-300 font-sans antialiased overflow-x-hidden min-h-screen flex flex-col relative">
+
+    <div class="fixed top-4 right-4 z-[100] flex items-center gap-2 sm:gap-3 max-[360px]:top-3 max-[360px]:right-3 pointer-events-none [&_button]:pointer-events-auto">
+        <button type="button" id="rtl-toggle"
+            class="p-3 rounded-2xl bg-white/90 dark:bg-slate-800/90 border border-slate-200/80 dark:border-slate-600 shadow-md hover:bg-slate-50 dark:hover:bg-slate-700 transition-colors focus:outline-none"
+            aria-label="Switch text direction" title="Switch RTL / LTR">
+            <i class="fas fa-arrow-right-arrow-left text-slate-600 dark:text-slate-300 text-base"></i>
+        </button>
+        <button type="button" id="theme-toggle"
+            class="p-3 rounded-2xl bg-white/90 dark:bg-slate-800/90 border border-slate-200/80 dark:border-slate-600 shadow-md hover:bg-slate-50 dark:hover:bg-slate-700 transition-colors focus:outline-none"
+            aria-label="Toggle Dark Mode">
+            <i id="theme-toggle-icon" class="fas fa-moon text-slate-700 dark:text-slate-200 text-xl"></i>
+        </button>
+    </div>
 
     <!-- Main Content -->
-    <main class="flex-grow flex items-center justify-center p-4 sm:p-6 lg:p-8">
+    <main class="flex-grow flex items-center justify-center px-4 pt-24 pb-8 sm:p-6 sm:pt-28 lg:p-8">
         <div class="max-w-xl w-full">
             <!-- Authentication Card -->
             <div
                 class="bg-white dark:bg-darkCard rounded-[2rem] shadow-2xl border border-slate-100 dark:border-slate-800 p-6 sm:p-12 relative overflow-hidden backdrop-blur-xl bg-white/90 dark:bg-darkCard/90">
 
                 <!-- Background Decoration -->
-                <div class="absolute -top-24 -right-24 w-48 h-48 bg-primary-500/10 rounded-full blur-3xl"></div>
-                <div class="absolute -bottom-24 -left-24 w-48 h-48 bg-emerald-500/10 rounded-full blur-3xl"></div>
+                <div class="absolute -top-16 -right-16 w-32 h-32 bg-primary-500/5 rounded-full blur-2xl"></div>
+                <div class="absolute -bottom-16 -left-16 w-32 h-32 bg-emerald-500/5 rounded-full blur-2xl"></div>
 
                 <!-- Card Header -->
                 <div class="text-center mb-10 relative z-10">
-                    <a href="index.html" class="inline-flex items-center gap-3 mb-6 group justify-center">
+                    <a href="index.html" class="inline-flex flex-wrap items-center justify-center gap-2 sm:gap-3 mb-6 group max-w-full">
                         <img src="assets/images/logo.png" alt="AllergyCare Logo"
-                            class="w-12 h-12 transition-transform group-hover:scale-110">
-                        <span class="font-heading font-bold text-3xl text-slate-900 dark:text-white">Allergy<span
+                            class="w-10 h-10 sm:w-12 sm:h-12 transition-transform group-hover:scale-110 flex-shrink-0">
+                        <span class="font-heading font-bold text-2xl min-[361px]:text-3xl text-slate-900 dark:text-white text-center">Allergy<span
                                 class="text-primary-600">Care</span></span>
                     </a>
                     <h1 class="font-heading text-4xl font-extrabold text-slate-900 dark:text-white mb-3">Create Account
                     </h1>
-                    <p class="text-slate-500 dark:text-slate-400 text-lg">Join AllergyCare for personalized care.</p>
+                    
                 </div>
 
-                <!-- Theme Toggle (Inside Card) -->
-                <button id="theme-toggle"
-                    class="absolute top-6 right-6 p-3 rounded-2xl bg-slate-50 dark:bg-slate-800/50 hover:bg-slate-100 dark:hover:bg-slate-700 transition-all focus:outline-none border border-slate-200/50 dark:border-slate-700/50"
-                    aria-label="Toggle Dark Mode">
-                    <i id="theme-toggle-icon" class="fas fa-moon text-slate-700 dark:text-slate-300 text-xl"></i>
-                </button>
 
                 <!-- Form -->
-                <form class="space-y-6 relative z-10" action="dashboard.html" method="GET">
+                <form class="space-y-6 relative z-20" action="dashboard.html" method="GET">
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
                         <div class="space-y-2">
                             <label for="firstName"
@@ -99,7 +106,7 @@
                             <i class="fas fa-lock absolute left-5 top-1/2 -translate-y-1/2 text-slate-400"></i>
                             <input type="password" id="password"
                                 class="w-full pl-12 pr-5 py-3.5 rounded-2xl border border-slate-200 dark:border-slate-700 bg-white/50 dark:bg-slate-900/50 text-slate-900 dark:text-white focus:ring-4 focus:ring-primary-500/20 focus:border-primary-500 transition-all placeholder:text-slate-400"
-                                placeholder="••••••••" required>
+                                placeholder="&#8226;&#8226;&#8226;&#8226;&#8226;&#8226;&#8226;&#8226;" required>
                         </div>
                     </div>
 
@@ -109,9 +116,9 @@
                                 class="w-4 h-4 text-primary-600 bg-gray-100 border-gray-300 rounded focus:ring-primary-500 dark:focus:ring-primary-600 dark:ring-offset-gray-800 focus:ring-2 dark:bg-gray-700 dark:border-gray-600"
                                 required>
                         </div>
-                        <label for="terms-signup" class="ml-2 text-sm font-medium text-slate-700 dark:text-slate-300">
+                        <label for="terms-signup" class="ml-2 text-[15px] min-[375px]:text-base font-medium text-slate-700 dark:text-slate-300">
                             I agree to the <a href="#"
-                                class="text-primary-600 hover:underline dark:text-primary-500">Terms of Service</a>
+                                class="text-[15px] min-[375px]:text-base text-primary-600 hover:underline dark:text-primary-500">Terms of Service</a>
                         </label>
                     </div>
 
@@ -140,23 +147,15 @@
 
                 <!-- Footer Links inside Card -->
                 <div class="mt-10 pt-8 border-t border-slate-100 dark:border-slate-800/50 text-center relative z-10">
-                    <p class="text-xs text-slate-500 dark:text-slate-400 whitespace-nowrap">
+                    <p class="text-sm text-slate-500 dark:text-slate-400 text-center">
                         Already have an account?
                         <a href="login.html"
-                            class="text-primary-600 dark:text-primary-400 font-bold hover:text-primary-500 dark:hover:text-primary-300 hover:underline decoration-2 underline-offset-4 ml-1">Log
+                            class="text-[15px] min-[375px]:text-base text-primary-600 dark:text-primary-400 font-bold hover:text-primary-500 dark:hover:text-primary-300 hover:underline decoration-2 underline-offset-4 ml-1">Log
                             in here</a>
                     </p>
                 </div>
             </div>
 
-            <!-- Additional Help Links -->
-            <div class="mt-8 flex justify-center gap-6 text-sm font-medium text-slate-400 dark:text-slate-500">
-                <a href="index.html" class="hover:text-primary-500 transition-colors">Back to Home</a>
-                <span>&bull;</span>
-                <a href="#" class="hover:text-primary-500 transition-colors">Privacy Policy</a>
-                <span>&bull;</span>
-                <a href="#" class="hover:text-primary-500 transition-colors">Terms of Use</a>
-            </div>
         </div>
     </main>
 
